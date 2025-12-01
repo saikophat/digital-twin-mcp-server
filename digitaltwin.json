@@ -1,0 +1,347 @@
+{
+  "personal": {
+    "name": "Micaela Duran",
+    "title": "Full-Stack Developer | Graphic Designer | AI Enthusiast | Data Analyst",
+    "location": "Philippines",
+    "summary": "I am a dedicated creator who combines full-stack development, design, AI, and data to build practical and meaningful digital solutions. My work blends technical logic with visual creativity, allowing me to create systems that are functional, clear, and user-focused. I enjoy learning new technologies and continuously improving my skills so I can deliver reliable, thoughtful, and impactful work.",
+    "elevator_pitch": "Dedicated creator combining full-stack development, design, AI, and data to build practical and meaningful digital solutions with a focus on functionality and user experience.",
+    "interests": ["Web Development", "Graphic Design", "AI/ML", "Data Analysis", "Art", "Technology"],
+    "contact": {
+      "email": "duranmica004@gmail.com",
+      "linkedin": "www.linkedin.com/in/micaela-duran-2a3842305",
+      "github": "https://github.com/saikophat",
+      "portfolio": "https://yourportfolio.com"
+    }
+  },
+  "salary_location": {
+    "location_preferences": ["Remote", "Hybrid", "Philippines"],
+    "relocation_willing": true,
+    "remote_experience": "Experienced with remote learning and virtual collaboration",
+    "work_authorization": "Filipino Citizen"
+  },
+  "education": [
+    {
+      "level": "College",
+      "institution": "St. Paul University Philippines",
+      "degree": "Bachelor of Science in Information Technology",
+      "major": "Web Development",
+      "years": "2021-2026",
+      "status": "Currently pursuing (Expected graduation: 2026)"
+    },
+    {
+      "level": "Senior High School",
+      "institution": "University of Saint Louis Tuguegarao",
+      "years": "2019-2021"
+    },
+    {
+      "level": "High School",
+      "institution": "University of Saint Louis Tuguegarao",
+      "years": "2015-2019",
+      "achievements": ["With honors, Grade 9", "With honors, Grade 10"]
+    }
+  ],
+  "skills": {
+    "technical": {
+      "web_technologies": ["HTML", "CSS", "Tailwind CSS", "PHP"],
+      "frameworks": ["Next.js", "React", "Node.js"],
+      "databases": ["MySQL", "SQL", "Upstash"],
+      "tools": ["Xampp", "Github", "Vercel", "VS Code Insiders", "v0.app"],
+      "programming": ["Python", "PHP"],
+      "ai_ml": ["AI/ML Technologies", "RAG Systems", "Groq"],
+      "design_tools": ["Adobe Photoshop", "Adobe Premiere", "Figma", "Canva"]
+    },
+    "soft_skills": [
+      "Creativity & Attention to Detail",
+      "Problem-solving & Communication",
+      "Time Management",
+      "Customer Service",
+      "Adaptability & Multitasking",
+      "Project Documentation & Presentation",
+      "Entrepreneurship",
+      "Client Communication"
+    ],
+    "languages": ["English (Fluent)", "Filipino (Native)"]
+  },
+  "projects_portfolio": [
+    {
+      "name": "Digital Twin MCP Server",
+      "description": "RAG-powered career assistant with enterprise architecture, deployed globally",
+      "technologies": ["Python", "RAG", "AI/ML", "Next.js", "React", "Node.js", "Upstash", "Groq", "Vercel"],
+      "achievements": "Developed enterprise-level architecture with global deployment"
+    },
+    {
+      "name": "Website Development Project",
+      "description": "Developed and designed a website for a project",
+      "technologies": ["HTML", "CSS", "Tailwind CSS"],
+      "achievements": "Complete website design and development"
+    }
+  ],
+  "experience": [
+    {
+      "role": "AI Data Analyst Industry Project Internship",
+      "organization": "Employability Advantage",
+      "duration": "Recent",
+      "description": "Developed a Digital Twin e-portfolio as part of the internship project. Learned the RAG food classification system and applied it to the project work. Gained exposure to data analysis concepts and digital twin system design.",
+      "skills_gained": [
+        "Digital twin system design & e-portfolio creation",
+        "Basic data analysis concepts",
+        "Project documentation & presentation",
+        "Next.js",
+        "React",
+        "Node.js",
+        "Upstash",
+        "Groq",
+        "Vercel",
+        "Github",
+        "v0.app",
+        "VS Code Insiders"
+      ]
+    },
+    {
+      "role": "Entrepreneur",
+      "organization": "Own Jewelry Business",
+      "duration": "Previous",
+      "description": "Built and managed my own jewelry business, handling product creation, branding, marketing posters, packaging design, and social media management.",
+      "skills_gained": [
+        "Entrepreneurship",
+        "Time Management",
+        "Customer Service",
+        "Order & Inventory Handling",
+        "Social Media Management",
+        "Branding & Advertisement",
+        "Graphic & Packaging Design",
+        "Visual Content Creation",
+        "Canva",
+        "Adobe Photoshop",
+        "Creativity & Attention to detail",
+        "Problem-solving & communication",
+        "Adaptability & multitasking"
+      ]
+    },
+    {
+      "role": "Part Time Staff",
+      "organization": "Optometry Clinic",
+      "duration": "Previous",
+      "description": "Assisted patients with inquiries and appointments. Handled cashier duties and transactions. Supported daily clinic operations.",
+      "skills_gained": [
+        "Customer service & communication",
+        "Cash handling & basic accounting",
+        "Organization & attention to detail",
+        "Professionalism in healthcare setting"
+      ]
+    },
+    {
+      "role": "Freelance Artist",
+      "organization": "Self-Employed",
+      "duration": "Previous",
+      "description": "Accepted drawing commissions. Created custom digital and traditional artworks for clients. Communicated with clients to understand their requirements. Delivered high-quality artwork on time.",
+      "skills_gained": [
+        "Improved digital & traditional drawing",
+        "Client communication",
+        "Creativity & attention to detail",
+        "Time management"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "IT Specialist - Databases",
+      "date": "November 6, 2025"
+    },
+    {
+      "name": "TCON7: NORTHERN PHILIPPINES' NATIONAL CYBER SECURITY CONFERENCE",
+      "description": "Completed 9 hours blue team (Cyber Defense) Training",
+      "date": "November 30, 2024"
+    }
+  ],
+  "awards": [
+    {
+      "name": "2nd Place in the PAPER PRESENTATION CATEGORY",
+      "event": "CAPSTONE PROJECT RESEARCH SHOWCASE",
+      "date": "September 26, 2025"
+    },
+    {
+      "name": "With honors, Grade 9",
+      "institution": "University of Saint Louis Tuguegarao"
+    },
+    {
+      "name": "With honors, Grade 10",
+      "institution": "University of Saint Louis Tuguegarao"
+    }
+  ],
+  "participations": [
+    {
+      "event": "CAPSTONE PROJECT RESEARCH SHOWCASE",
+      "date": "September 26, 2025"
+    },
+    {
+      "event": "FACILITATOR/ORGANIZER in 'The Art of Film Making Workshop'",
+      "date": "May 16, 2024"
+    },
+    {
+      "event": "Participated in 'The Art of Film Making Workshop'",
+      "date": "May 16, 2025"
+    },
+    {
+      "event": "FACILITATOR/ORGANIZER in 'SITE SHORT FILM FESTIVAL 2024'",
+      "date": "June 22, 2024"
+    },
+    {
+      "event": "Participated in the 'SITE Film Festival 2024'",
+      "date": "June 22, 2024"
+    },
+    {
+      "event": "CYBERSUMMIT",
+      "organization": "St. Paul University Philippines",
+      "years": "2021-2024"
+    }
+  ],
+  "career_goals": {
+    "short_term": "Continue developing full-stack applications with AI integration",
+    "long_term": "Become a full-stack developer specializing in AI-powered, user-centric applications",
+    "learning_focus": ["Advanced AI/ML Technologies", "Enterprise Architecture", "Data Analysis", "Modern Design Systems"],
+    "industries_interested": ["Tech Startups", "AI/ML Companies", "Data Analytics", "Creative Agencies"]
+  },
+  "content_chunks": [
+    {
+      "id": "intro",
+      "title": "Professional Summary",
+      "type": "summary",
+      "content": "I'm Micaela Duran, a Full-Stack Developer, Graphic Designer, AI Enthusiast, and Data Analyst based in the Philippines. I am a dedicated creator who combines full-stack development, design, AI, and data to build practical and meaningful digital solutions. My work blends technical logic with visual creativity, allowing me to create systems that are functional, clear, and user-focused. I enjoy learning new technologies and continuously improving my skills so I can deliver reliable, thoughtful, and impactful work.",
+      "metadata": {
+        "category": "personal",
+        "tags": ["introduction", "summary", "background"]
+      }
+    },
+    {
+      "id": "education",
+      "title": "Education Background",
+      "type": "education",
+      "content": "Currently pursuing Bachelor of Science in Information Technology with a major in Web Development at St. Paul University Philippines (2021-2026). Expected graduation: 2026. I completed Senior High School at University of Saint Louis Tuguegarao (2019-2021) and High School at the same institution (2015-2019), where I graduated with honors in both Grade 9 and Grade 10. I am an IT Specialist - Databases certified (November 2025).",
+      "metadata": {
+        "category": "education",
+        "tags": ["university", "degree", "high school", "certifications"]
+      }
+    },
+    {
+      "id": "web-skills",
+      "title": "Web Development Skills",
+      "type": "technical_skills",
+      "content": "I have strong skills in HTML, CSS, Tailwind CSS, and PHP for web development. I work with modern frameworks including Next.js, React, and Node.js for full-stack development. I'm proficient in database technologies including MySQL, SQL, and Upstash. I use tools like Xampp, Github, Vercel, VS Code Insiders, and v0.app for development and deployment. I also have experience with Python programming and AI/ML technologies including RAG systems and Groq.",
+      "metadata": {
+        "category": "skills",
+        "tags": ["web development", "HTML", "CSS", "Tailwind", "React", "Next.js", "databases"]
+      }
+    },
+    {
+      "id": "design-skills",
+      "title": "Design & Creative Skills",
+      "type": "technical_skills",
+      "content": "I have strong proficiency in design tools including Adobe Photoshop, Adobe Premiere, Figma, and Canva. I've worked as a freelance artist accepting drawing commissions, creating custom digital and traditional artworks for clients. I have entrepreneurial experience managing a jewelry business where I handled branding, marketing posters, packaging design, and social media management. My creative background enhances my aesthetic sensibility in both graphic design and web development.",
+      "metadata": {
+        "category": "skills",
+        "tags": ["design", "adobe", "photoshop", "premiere", "figma", "canva", "graphic design"]
+      }
+    },
+    {
+      "id": "soft-skills",
+      "title": "Soft Skills & Personal Qualities",
+      "type": "soft_skills",
+      "content": "My key soft skills include creativity and attention to detail, problem-solving and communication, time management, customer service, and adaptability with multitasking abilities. I have entrepreneurship experience from managing my own business, strong client communication skills from freelance work, and professionalism developed through healthcare setting experience. I excel at project documentation and presentation, demonstrated through my academic and internship work.",
+      "metadata": {
+        "category": "skills",
+        "tags": ["soft skills", "entrepreneurship", "communication", "problem solving", "customer service"]
+      }
+    },
+    {
+      "id": "project-digital-twin",
+      "title": "Digital Twin MCP Server Project",
+      "type": "project",
+      "content": "I developed a Digital Twin MCP Server as part of my AI Data Analyst internship with Employability Advantage. This is a RAG-powered career assistant with enterprise architecture, deployed globally. The project uses cutting-edge technologies including Python, Next.js, React, Node.js, Upstash, Groq, and Vercel. I learned and applied RAG food classification systems and gained extensive experience in digital twin system design, data analysis concepts, and modern full-stack development practices.",
+      "metadata": {
+        "category": "projects",
+        "tags": ["digital twin", "RAG", "AI", "enterprise architecture", "full-stack"]
+      }
+    },
+    {
+      "id": "project-website",
+      "title": "Website Development Project",
+      "type": "project",
+      "content": "I developed and designed a complete website for a project, utilizing HTML, CSS, and Tailwind CSS. This project demonstrates my ability to create functional, well-designed web applications with modern styling frameworks. The work showcases my skills in both frontend development and visual design.",
+      "metadata": {
+        "category": "projects",
+        "tags": ["web development", "tailwind css", "frontend", "design"]
+      }
+    },
+    {
+      "id": "internship-experience",
+      "title": "AI Data Analyst Internship Experience",
+      "type": "experience",
+      "content": "I completed an AI Data Analyst Industry Project Internship with Employability Advantage where I developed a Digital Twin e-portfolio. I learned the RAG food classification system and applied it to project work, gaining exposure to data analysis concepts and digital twin system design. I practiced project documentation, organization, and presentation skills while working with modern technologies including Next.js, React, Node.js, Upstash, Groq, Vercel, Github, v0.app, and VS Code Insiders.",
+      "metadata": {
+        "category": "experience",
+        "tags": ["internship", "AI", "data analysis", "digital twin", "full-stack"]
+      }
+    },
+    {
+      "id": "career-goals",
+      "title": "Career Goals & Aspirations",
+      "type": "goals",
+      "content": "My short-term goal is to continue developing full-stack applications with AI integration, building on my experience with RAG systems and enterprise architecture. Long-term, I aspire to become a full-stack developer specializing in AI-powered, user-centric applications. I'm currently focused on learning advanced AI/ML technologies, enterprise architecture patterns, data analysis techniques, and modern design systems. I'm particularly interested in Tech Startups, AI/ML Companies, Data Analytics firms, and Creative Agencies.",
+      "metadata": {
+        "category": "career",
+        "tags": ["goals", "career path", "AI", "full-stack", "data analysis"]
+      }
+    },
+    {
+      "id": "strengths",
+      "title": "Key Strengths",
+      "type": "strengths",
+      "content": "My key strengths include: 1) A unique blend of technical development skills with creative design expertise, 2) Proven entrepreneurial mindset from managing my own business, 3) Diverse experience across multiple domains - from healthcare to freelance art to AI development, and 4) Strong adaptability demonstrated by rapidly learning cutting-edge technologies like RAG systems, Next.js, and enterprise architecture. My practical business experience enhances my understanding of real-world application development, while my artistic background brings unique visual perspectives to technical projects.",
+      "metadata": {
+        "category": "interview_prep",
+        "tags": ["strengths", "entrepreneurship", "versatility", "technical skills"]
+      }
+    },
+    {
+      "id": "achievements",
+      "title": "Achievements & Recognition",
+      "type": "achievements",
+      "content": "I achieved 2nd place in the Paper Presentation category during the Capstone Project Research Showcase (September 2025). I am an IT Specialist - Databases certified (November 2025). I completed 9 hours of blue team Cyber Defense training at TCON7: Northern Philippines' National Cyber Security Conference (November 2024). I graduated with honors in both Grade 9 and Grade 10 at University of Saint Louis Tuguegarao. I have actively participated in multiple events including CYBERSUMMIT (2021-2024), film making workshops, and film festivals as both participant and facilitator/organizer.",
+      "metadata": {
+        "category": "achievements",
+        "tags": ["awards", "certifications", "recognition", "cybersecurity"]
+      }
+    },
+    {
+      "id": "work-preferences",
+      "title": "Work Preferences & Availability",
+      "type": "preferences",
+      "content": "I'm open to Remote, Hybrid, or on-site positions in the Philippines. I'm willing to relocate for the right opportunity. I'm experienced with remote learning and virtual collaboration, having adapted well during my academic career. As a Filipino citizen, I'm authorized to work in the Philippines and am available for internships or entry-level positions.",
+      "metadata": {
+        "category": "preferences",
+        "tags": ["location", "remote work", "availability"]
+      }
+    },
+    {
+      "id": "entrepreneurial-experience",
+      "title": "Entrepreneurial & Business Experience",
+      "type": "experience",
+      "content": "I built and managed my own jewelry business, handling all aspects from product creation to customer service. I managed branding, created marketing posters, designed packaging, and handled social media management using Canva and Adobe Photoshop. This experience taught me entrepreneurship, time management, customer service, order and inventory handling, and gave me practical skills in business operations. I also worked as part-time staff at an optometry clinic where I assisted patients, handled cashier duties, and supported daily operations, developing strong customer service and organizational skills.",
+      "metadata": {
+        "category": "experience",
+        "tags": ["entrepreneurship", "business", "customer service", "design"]
+      }
+    },
+    {
+      "id": "freelance-experience",
+      "title": "Freelance Art Experience",
+      "type": "experience",
+      "content": "I worked as a freelance artist accepting drawing commissions, creating custom digital and traditional artworks for clients. I communicated with clients to understand their requirements and delivered high-quality artwork on time. This experience improved my digital and traditional drawing skills, client communication abilities, creativity and attention to detail, and time management. The freelance work taught me how to balance creative vision with client needs while maintaining professional standards and deadlines.",
+      "metadata": {
+        "category": "experience",
+        "tags": ["freelance", "art", "client work", "digital art"]
+      }
+    }
+  ]
+}

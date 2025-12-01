@@ -134,6 +134,7 @@ I'm a quick learner who enjoys staying up-to-date with the latest technologies!`
 /**
  * Query the digital twin using RAG
  * Matches the Python implementation exactly
+ * Updated: Force bullet format for skills, remove all sources
  */
 export async function queryDigitalTwin(question: string): Promise<RAGResponse> {
   try {

@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { queryDigitalTwin } from "./actions"
+import ReactMarkdown from "react-markdown"
 
 const SUGGESTED_QUESTIONS = [
   "Tell me about yourself",
@@ -88,9 +89,24 @@ export default function Home() {
                 <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                   {message.role === "user" ? "You" : "AI Assistant"}
                 </div>
-                <div className="whitespace-pre-wrap text-zinc-900 dark:text-zinc-50">
-                  {message.content}
-                </div>
+                {message.role === "assistant" ? (
+                  <div className="prose prose-sm max-w-none text-zinc-900 dark:prose-invert dark:text-zinc-50">
+                    <ReactMarkdown
+                      components={{
+                        p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+                        ul: ({ children }) => <ul className="list-disc pl-5 space-y-1 mb-2">{children}</ul>,
+                        li: ({ children }) => <li className="text-zinc-900 dark:text-zinc-50">{children}</li>,
+                        strong: ({ children }) => <strong className="font-semibold text-zinc-900 dark:text-zinc-50">{children}</strong>,
+                      }}
+                    >
+                      {message.content}
+                    </ReactMarkdown>
+                  </div>
+                ) : (
+                  <div className="text-zinc-900 dark:text-zinc-50">
+                    {message.content}
+                  </div>
+                )}
               </div>
             ))}
 

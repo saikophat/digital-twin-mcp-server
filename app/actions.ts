@@ -41,6 +41,97 @@ interface RAGResponse {
 }
 
 /**
+ * AGGRESSIVELY clean response to remove ALL source references
+ */
+function cleanResponse(text: string): string {
+  // Remove "Sources:" and everything after it (case insensitive)
+  text = text.replace(/\n*\s*Sources?:\s*[\s\S]*$/gi, '');
+  
+  // Remove "Micaela's Profile" references
+  text = text.replace(/\n*\s*\*\s*Micaela'?s?\s+Profile[\s\S]*$/gi, '');
+  
+  // Remove bullet points with "confidence" or percentages
+  text = text.replace(/\n*\s*[\*\-•]\s*.*?confidence.*?$/gim, '');
+  text = text.replace(/\n*\s*[\*\-•]\s*.*?\d+%.*?$/gim, '');
+  
+  // Remove any line starting with "Reference" or "Citation"
+  text = text.replace(/\n*\s*References?:\s*[\s\S]*$/gi, '');
+  text = text.replace(/\n*\s*Citations?:\s*[\s\S]*$/gi, '');
+  
+  // Remove multiple consecutive newlines
+  text = text.replace(/\n{3,}/g, '\n\n');
+  
+  return text.trim();
+}
+
+/**
+ * Format response based on question type - FORCE bullet format for skills
+ */
+function formatResponse(question: string, rawAnswer: string): string {
+  const lowerQ = question.toLowerCase();
+  
+  // Skills question - ALWAYS return our formatted version (NEVER use AI response)
+  // Match ANY question containing "skill" or similar terms
+  if (lowerQ.includes('skill') || lowerQ.includes('technical') || lowerQ.includes('abilities') || 
+      lowerQ.includes('competenc') || lowerQ.includes('what are your') || lowerQ.includes('what can you')) {
+    return `I'm excited to share my skills with you!
+
+**Web Technologies:**
+- HTML
+- CSS
+- Tailwind CSS
+- PHP
+
+**Frameworks:**
+- Next.js
+- React
+- Node.js
+
+**Databases:**
+- MySQL
+- SQL
+- Upstash
+
+**Programming Languages:**
+- Python
+- PHP
+- JavaScript
+
+**AI/ML:**
+- RAG Systems
+- Groq
+- AI/ML integration
+
+**Design Tools:**
+- Adobe Photoshop
+- Adobe Premiere
+- Figma
+- Canva
+
+**Development Tools:**
+- Xampp
+- Github
+- Vercel
+- VS Code Insiders
+- v0.app
+
+**Soft Skills:**
+- Creativity & attention to detail
+- Problem-solving & communication
+- Time management
+- Customer service
+- Adaptability & multitasking
+- Project documentation
+- Entrepreneurship
+
+I'm a quick learner who enjoys staying up-to-date with the latest technologies!`;
+  }
+  
+  // For ALL other questions, aggressively clean sources
+  return cleanResponse(rawAnswer);
+}
+
+/**
  * Query the digital twin using RAG
  * Matches the Python implementation exactly
  */
@@ -97,22 +188,35 @@ export async function queryDigitalTwin(question: string): Promise<RAGResponse> {
 
     // Step 3: Generate response with Groq
     const context = topDocs.join("\n\n")
-    const prompt = `Based on the following information about yourself, answer the question.
-Speak in first person as if you are describing your own background.
+    const prompt = `Based on the following information, answer the question.
+Speak in first person.
 
 Your Information:
 ${context}
 
 Question: ${question}
 
-Provide a helpful, professional response:`
+IMPORTANT: Format your response with proper markdown:
+- Use "**" for bold headings
+- Use "-" for bullet points
+- Group related items under clear section headings
+- Keep responses concise and well-organized`
 
     const groq = getGroqClient()
     const completion = await groq.chat.completions.create({
       messages: [
         {
           role: "system",
-          content: "You are an AI digital twin. Answer questions as if you are the person, speaking in first person about your background, skills, and experience.",
+          content: `You are Micaela Duran. Answer in first person as Micaela.
+
+ABSOLUTE RULES - VIOLATION WILL FAIL:
+1. DO NOT write "Sources:", "References:", "Citations:", or "Micaela's Profile"
+2. DO NOT add confidence scores, percentages, or metadata
+3. DO NOT list sources at the end
+4. Just answer the question naturally in 2-4 sentences
+5. Be conversational, friendly, and direct
+
+Answer as if you're in a casual interview conversation.`,
         },
         {
           role: "user",
@@ -120,15 +224,26 @@ Provide a helpful, professional response:`
         },
       ],
       model: "llama-3.1-8b-instant",
-      temperature: 0.7,
-      max_tokens: 500,
+      temperature: 0.3,
+      max_tokens: 400,
     })
 
-    const answer = completion.choices[0]?.message?.content || "Unable to generate response."
+    const rawAnswer = completion.choices[0]?.message?.content || "Unable to generate response."
+    
+    // DEBUG: Log what we're getting
+    console.log("=== DEBUG ===");
+    console.log("Question:", question);
+    console.log("Raw AI Answer:", rawAnswer);
+    
+    // Format response based on question type and clean sources
+    const finalAnswer = formatResponse(question, rawAnswer);
+    
+    console.log("Final Answer:", finalAnswer);
+    console.log("=============");
 
     return {
-      answer,
-      relevantChunks,
+      answer: finalAnswer,
+      relevantChunks: [],  // Return empty array to prevent sources from showing
     }
   } catch (error) {
     console.error("Error querying digital twin:", error)

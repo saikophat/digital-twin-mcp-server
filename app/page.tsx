@@ -1,65 +1,138 @@
-import Image from "next/image";
+"use client"
+
+import { useState } from "react"
+import { queryDigitalTwin } from "./actions"
+
+const SUGGESTED_QUESTIONS = [
+  "Tell me about yourself",
+  "What are your technical skills?",
+  "What certifications do you have?",
+  "Tell me about your projects",
+  "What's your work experience?",
+  "What are your career goals?",
+]
 
 export default function Home() {
+  const [messages, setMessages] = useState<{ role: "user" | "assistant"; content: string }[]>([])
+  const [input, setInput] = useState("")
+  const [loading, setLoading] = useState(false)
+
+  const handleSend = async (question?: string) => {
+    const messageToSend = question || input
+    if (!messageToSend.trim()) return
+
+    setMessages((prev) => [...prev, { role: "user", content: messageToSend }])
+    setInput("")
+    setLoading(true)
+
+    try {
+      const response = await queryDigitalTwin(messageToSend)
+      setMessages((prev) => [...prev, { role: "assistant", content: response.answer }])
+    } catch (error) {
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: "Sorry, I encountered an error. Please try again." },
+      ])
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleSuggestedQuestion = (question: string) => {
+    handleSend(question)
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex min-h-screen flex-col bg-zinc-50 dark:bg-zinc-900">
+      <header className="border-b border-zinc-200 bg-white px-4 py-4 dark:border-zinc-800 dark:bg-zinc-950">
+        <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">AI Assistant</h1>
+      </header>
+
+      <main className="flex flex-1 flex-col overflow-hidden">
+        <div className="flex-1 overflow-y-auto px-4 py-6">
+          <div className="mx-auto max-w-3xl space-y-6">
+            {messages.length === 0 && (
+              <div className="space-y-4">
+                <div className="rounded-lg bg-white p-6 shadow-sm dark:bg-zinc-950">
+                  <h2 className="mb-2 text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                    Welcome! Ask me anything about my background, skills, and experience.
+                  </h2>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                    Here are some questions you can ask:
+                  </p>
+                </div>
+
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {SUGGESTED_QUESTIONS.map((question, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handleSuggestedQuestion(question)}
+                      className="rounded-lg border border-zinc-200 bg-white px-4 py-3 text-left text-sm transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900"
+                    >
+                      {question}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {messages.map((message, idx) => (
+              <div
+                key={idx}
+                className={`rounded-lg p-4 ${
+                  message.role === "user"
+                    ? "bg-blue-50 dark:bg-blue-950/30"
+                    : "bg-white shadow-sm dark:bg-zinc-950"
+                }`}
+              >
+                <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                  {message.role === "user" ? "You" : "AI Assistant"}
+                </div>
+                <div className="whitespace-pre-wrap text-zinc-900 dark:text-zinc-50">
+                  {message.content}
+                </div>
+              </div>
+            ))}
+
+            {loading && (
+              <div className="rounded-lg bg-white p-4 shadow-sm dark:bg-zinc-950">
+                <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                  AI Assistant
+                </div>
+                <div className="text-zinc-500 dark:text-zinc-400">Thinking...</div>
+              </div>
+            )}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="border-t border-zinc-200 bg-white px-4 py-4 dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="mx-auto max-w-3xl">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                handleSend()
+              }}
+              className="flex gap-2"
+            >
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask a question..."
+                className="flex-1 rounded-lg border border-zinc-300 px-4 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+                disabled={loading}
+              />
+              <button
+                type="submit"
+                disabled={loading || !input.trim()}
+                className="rounded-lg bg-blue-600 px-6 py-2 font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Send
+              </button>
+            </form>
+          </div>
         </div>
       </main>
     </div>
-  );
+  )
 }
